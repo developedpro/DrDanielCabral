@@ -3,11 +3,11 @@
 import { motion } from "motion/react";
 import {
   ArrowDownRight,
-  Compass,
+  BriefcaseBusiness,
+  FileText,
+  Handshake,
   Layers,
-  MapPinned,
-  MessageSquare,
-  Share2,
+  Scale,
   Sparkles,
 } from "lucide-react";
 import { buildWhatsAppUrl, siteConfig } from "@/lib/site-config";
@@ -26,32 +26,32 @@ import {
 const cardMeta: Record<
   ModuleCardTranslation["id"],
   {
-    icon: typeof Compass;
+    icon: typeof Scale;
     accent: string;
     href: string;
     external?: boolean;
   }
 > = {
   navbar: {
-    icon: Compass,
-    accent: "from-cyan-400/20 to-sky-500/10 text-cyan-300 border-cyan-400/25",
+    icon: Scale,
+    accent: "from-amber-400/20 to-amber-500/10 text-amber-300 border-amber-400/25",
     href: "#inicio",
   },
   whatsapp: {
-    icon: MessageSquare,
+    icon: BriefcaseBusiness,
     accent:
       "from-emerald-400/20 to-teal-500/10 text-emerald-300 border-emerald-400/25",
     href: "#contacto",
   },
   maps: {
-    icon: MapPinned,
+    icon: Handshake,
     accent:
-      "from-violet-400/20 to-purple-500/10 text-violet-300 border-violet-400/25",
+      "from-amber-400/20 to-amber-500/10 text-amber-300 border-amber-400/25",
     href: "#ubicacion",
   },
   footer: {
-    icon: Share2,
-    accent: "from-pink-400/20 to-rose-500/10 text-pink-300 border-pink-400/25",
+    icon: FileText,
+    accent: "from-amber-400/20 to-amber-500/10 text-amber-300 border-amber-400/25",
     href: "#contacto",
   },
 };
@@ -71,7 +71,7 @@ export function HomeShowcase() {
           aria-hidden="true"
           animate={{ scale: [1, 1.08, 1], opacity: [0.35, 0.55, 0.35] }}
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-12 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-cyan-500/20 via-violet-500/20 to-emerald-500/15 blur-3xl"
+          className="pointer-events-none absolute top-12 left-1/2 h-80 w-[36rem] -translate-x-1/2 rounded-full bg-gradient-to-r from-amber-500/20 via-amber-500/20 to-amber-400/10 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -80,9 +80,9 @@ export function HomeShowcase() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: PRO_EASE }}
-              className="inline-flex items-center gap-2 rounded-full border border-cyan-400/25 bg-cyan-500/10 px-4 py-1.5 text-xs font-medium text-cyan-200 backdrop-blur-md"
+              className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-4 py-1.5 text-xs font-medium text-amber-200 backdrop-blur-md"
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+              <Sparkles className="h-3.5 w-3.5 text-amber-300" />
               {t.hero.badge}
             </motion.div>
 
@@ -90,10 +90,10 @@ export function HomeShowcase() {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08, ease: PRO_EASE }}
-              className="mt-6 text-4xl font-bold tracking-tight text-white sm:text-6xl sm:leading-[1.08]"
+              className="mt-6 font-serif text-4xl font-normal tracking-tight text-white sm:text-6xl sm:leading-[1.08]"
             >
               {t.hero.titleStart}
-              <span className="bg-gradient-to-r from-cyan-300 via-sky-400 to-violet-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-200 bg-clip-text text-transparent">
                 {t.hero.titleAccent}
               </span>
               {t.hero.titleEnd}
@@ -119,7 +119,7 @@ export function HomeShowcase() {
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 transition={PRO_SPRING}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_30px_-6px_rgba(34,211,238,0.65)] sm:w-auto"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-3.5 text-sm font-semibold text-slate-950 shadow-[0_0_30px_-6px_rgba(214,173,39,0.45)] sm:w-auto"
               >
                 <Layers className="h-4 w-4" />
                 {t.hero.primaryCta}
@@ -145,7 +145,7 @@ export function HomeShowcase() {
         </div>
       </section>
 
-      {/* Modules Grid Section */}
+      {/* Legal services section */}
       <section
         id="modulos"
         className="scroll-mt-28 py-16 sm:py-24"
@@ -153,7 +153,7 @@ export function HomeShowcase() {
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mx-auto max-w-2xl text-center">
-            <span className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3.5 py-1 text-xs font-medium tracking-wide text-violet-300 uppercase">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/25 bg-amber-500/10 px-3.5 py-1 text-xs font-medium tracking-wide text-amber-300 uppercase">
               {t.showcase.badge}
             </span>
             <h2
@@ -195,7 +195,7 @@ export function HomeShowcase() {
                         </span>
                       </div>
 
-                      <h3 className="mt-5 text-lg font-semibold text-white">
+                      <h3 className="mt-5 font-serif text-xl font-medium text-white">
                         {card.title}
                       </h3>
                       <p className="mt-2 text-sm leading-relaxed text-slate-400">
@@ -207,7 +207,7 @@ export function HomeShowcase() {
                       href={resolvedHref}
                       target={isExternal ? "_blank" : undefined}
                       rel={isExternal ? "noopener noreferrer" : undefined}
-                      className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-cyan-300 transition-colors hover:text-cyan-200"
+                      className="mt-6 inline-flex items-center gap-1.5 text-xs font-semibold text-amber-300 transition-colors hover:text-amber-200"
                     >
                       {t.showcase.viewModuleLabel}
                       <ArrowDownRight className="h-3.5 w-3.5" />

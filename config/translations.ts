@@ -9,316 +9,125 @@ export interface ModuleCardTranslation {
 
 export interface TranslationDictionary {
   navbar: {
-    ariaLabel: string;
-    mobileMenuAria: string;
-    openMenuAria: string;
-    closeMenuAria: string;
-    links: {
-      inicio: string;
-      modulos: string;
-      ubicacion: string;
-      contacto: string;
-    };
-    ctaLabel: string;
-    languageToggleAria: string;
+    ariaLabel: string; mobileMenuAria: string; openMenuAria: string; closeMenuAria: string;
+    links: { inicio: string; modulos: string; ubicacion: string; contacto: string };
+    ctaLabel: string; languageToggleAria: string;
   };
-  hero: {
-    badge: string;
-    titleStart: string;
-    titleAccent: string;
-    titleEnd: string;
-    description: string;
-    primaryCta: string;
-    secondaryCta: string;
-  };
-  showcase: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    viewModuleLabel: string;
-    cards: ModuleCardTranslation[];
-  };
+  hero: { badge: string; titleStart: string; titleAccent: string; titleEnd: string; description: string; primaryCta: string; secondaryCta: string };
+  showcase: { badge: string; title: string; subtitle: string; viewModuleLabel: string; cards: ModuleCardTranslation[] };
   map: {
-    badge: string;
-    title: string;
-    subtitle: string;
-    contactHeading: string;
-    placeName: string;
-    address: string;
-    city: string;
-    hoursLabel: string;
-    hours: string;
-    loadingText: string;
-    darkModeLabel: string;
-    lightModeLabel: string;
-    copyLabel: string;
-    copiedLabel: string;
-    copyAriaLabel: string;
-    directionsLabel: string;
-    visitLabel: string;
-    visitPrefillMessage: string;
+    badge: string; title: string; subtitle: string; contactHeading: string; placeName: string;
+    address: string; city: string; hoursLabel: string; hours: string; loadingText: string;
+    darkModeLabel: string; lightModeLabel: string; copyLabel: string; copiedLabel: string;
+    copyAriaLabel: string; directionsLabel: string; visitLabel: string; visitPrefillMessage: string;
     iframeTitlePrefix: string;
   };
   whatsapp: {
-    fabPrompt: string;
-    openAria: string;
-    closeAria: string;
-    popoverAria: string;
-    closeWindowAria: string;
-    agentName: string;
-    statusText: string;
-    welcomeMessage: string;
-    defaultMessage: string;
-    placeholder: string;
-    inputAria: string;
-    sendLabel: string;
-    quickSuggestions: [string, string, string];
+    fabPrompt: string; openAria: string; closeAria: string; popoverAria: string; closeWindowAria: string;
+    agentName: string; statusText: string; welcomeMessage: string; defaultMessage: string; placeholder: string;
+    inputAria: string; sendLabel: string; quickSuggestions: [string, string, string];
   };
-  footer: {
-    description: string;
-    navHeading: string;
-    socialsHeading: string;
-    socialsSubtitle: string;
-    whatsappHandle: string;
-    rightsReserved: string;
-    backToTopLabel: string;
-  };
+  footer: { description: string; navHeading: string; socialsHeading: string; socialsSubtitle: string; whatsappHandle: string; rightsReserved: string; backToTopLabel: string };
 }
 
 export const translations: Record<Locale, TranslationDictionary> = {
   es: {
     navbar: {
-      ariaLabel: "Navegación principal",
-      mobileMenuAria: "Menú móvil",
-      openMenuAria: "Abrir menú",
-      closeMenuAria: "Cerrar menú",
-      links: {
-        inicio: "Inicio",
-        modulos: "Módulos",
-        ubicacion: "Ubicación",
-        contacto: "Contacto",
-      },
-      ctaLabel: "Cotizar ahora",
-      languageToggleAria: "Cambiar idioma entre Español e Inglés",
+      ariaLabel: "Navegación principal", mobileMenuAria: "Menú móvil", openMenuAria: "Abrir menú", closeMenuAria: "Cerrar menú",
+      links: { inicio: "Inicio", modulos: "Servicios", ubicacion: "Consulta", contacto: "Contacto" },
+      ctaLabel: "Solicitar consulta", languageToggleAria: "Cambiar idioma entre español e inglés",
     },
     hero: {
-      badge: "Next.js 16 • Motion • Bilingüe ES/EN",
-      titleStart: "Módulos web ",
-      titleAccent: "con animaciones pro",
-      titleEnd: " listos para producción",
-      description:
-        "Arquitectura moderna en Next.js con componentes interactivos, micro-interacciones fluidas, soporte bilingüe y enfoque en conversión.",
-      primaryCta: "Explorar módulos",
-      secondaryCta: "Contactar por WhatsApp",
+      badge: "Abogado | Asesoramiento jurídico",
+      titleStart: "Daniel A. Cabral",
+      titleAccent: " | Abogado",
+      titleEnd: "",
+      description: "Asesoramiento jurídico claro y atención personalizada para acompañarte en cada decisión.",
+      primaryCta: "Conocer servicios", secondaryCta: "Consultar por WhatsApp",
     },
     showcase: {
-      badge: "Arquitectura Modular",
-      title: "Cada bloque diseñado al detalle",
-      subtitle:
-        "Componentes independientes, tipados en TypeScript, bilingües y configurables desde un único repositorio central.",
-      viewModuleLabel: "Ver módulo",
+      badge: "Áreas de asesoramiento", title: "Estrategia y acompañamiento jurídico",
+      subtitle: "Un enfoque directo y personalizado para analizar tu situación y definir los próximos pasos.",
+      viewModuleLabel: "Consultar",
       cards: [
-        {
-          id: "navbar",
-          title: "Navbar Glassmorphic",
-          description:
-            "Barra fija reactiva al scroll, barra de progreso, selector ES/EN, indicador pill con layoutId y menú móvil fluido.",
-          badge: "Navegación",
-        },
-        {
-          id: "whatsapp",
-          title: "Botón WhatsApp Pro",
-          description:
-            "Botón flotante con pulso ambiental, mini chat interactivo con sugerencias rápidas y enlace directo a WhatsApp.",
-          badge: "Conversión",
-        },
-        {
-          id: "maps",
-          title: "Módulo Google Maps",
-          description:
-            "Mapa embebido sin API Key con selector de tema claro/oscuro, skeleton de carga, copiar dirección y cómo llegar.",
-          badge: "Ubicación",
-        },
-        {
-          id: "footer",
-          title: "Footer & Redes Sociales",
-          description:
-            "Pie de página modular con entrada escalonada, botones sociales con glow por marca, tooltips y retorno suave arriba.",
-          badge: "Comunidad",
-        },
+        { id: "navbar", title: "Asesoramiento jurídico", description: "Análisis de tu situación y orientación clara sobre las alternativas disponibles.", badge: "Orientación" },
+        { id: "whatsapp", title: "Estrategia legal", description: "Evaluación del caso y planificación de los pasos a seguir según tus objetivos.", badge: "Estrategia" },
+        { id: "maps", title: "Negociación y acuerdos", description: "Acompañamiento en conversaciones y búsqueda de soluciones acordadas.", badge: "Acuerdos" },
+        { id: "footer", title: "Representación", description: "Asistencia y representación jurídica con comunicación directa durante el proceso.", badge: "Defensa" },
       ],
     },
     map: {
-      badge: "Nuestra Ubicación",
-      title: "Encuéntranos fácilmente",
-      subtitle:
-        "Visítanos en nuestras oficinas o coordina una reunión presencial o virtual con nuestro equipo.",
-      contactHeading: "Información de contacto",
-      placeName: "GeekDigital Hub — Centro",
-      address: "Av. Corrientes 1250, Piso 8",
-      city: "C1043AAZ, Buenos Aires, Argentina",
-      hoursLabel: "Horario de atención",
-      hours: "Lun a Vie: 09:00 – 18:30 hs",
-      loadingText: "Cargando mapa interactivo...",
-      darkModeLabel: "Mapa oscuro",
-      lightModeLabel: "Mapa claro",
-      copyLabel: "Copiar",
-      copiedLabel: "Copiado",
-      copyAriaLabel: "Copiar dirección",
-      directionsLabel: "Cómo llegar",
-      visitLabel: "Coordinar visita",
-      visitPrefillMessage:
-        "Hola, quiero coordinar una visita a GeekDigital Hub — Centro.",
-      iframeTitlePrefix: "Mapa de ubicación",
+      badge: "Contacto", title: "Coordinemos una consulta",
+      subtitle: "Comunícate para conversar sobre tu situación y coordinar una primera consulta.",
+      contactHeading: "Estudio jurídico", placeName: "Daniel A. Cabral",
+      address: "Atención con cita previa", city: "Modalidad a convenir",
+      hoursLabel: "Disponibilidad", hours: "A coordinar",
+      loadingText: "Cargando mapa...", darkModeLabel: "Mapa oscuro", lightModeLabel: "Mapa claro",
+      copyLabel: "Copiar", copiedLabel: "Copiado", copyAriaLabel: "Copiar datos de contacto",
+      directionsLabel: "Ver ubicación", visitLabel: "Solicitar consulta",
+      visitPrefillMessage: "Hola, quisiera coordinar una consulta con Daniel A. Cabral.",
+      iframeTitlePrefix: "Ubicación del estudio",
     },
     whatsapp: {
-      fabPrompt: "¿Hablamos por WhatsApp?",
-      openAria: "Abrir chat de WhatsApp",
-      closeAria: "Cerrar chat de WhatsApp",
-      popoverAria: "Asistente rápido de WhatsApp",
-      closeWindowAria: "Cerrar ventana de WhatsApp",
-      agentName: "Equipo GeekDigital",
-      statusText: "En línea • Responde en minutos",
-      welcomeMessage:
-        "¡Hola! ¿En qué podemos ayudarte hoy? Escríbenos y te asesoramos por WhatsApp.",
-      defaultMessage:
-        "Hola, vengo desde la web y me gustaría recibir más información.",
-      placeholder: "Escribe tu consulta...",
-      inputAria: "Mensaje para WhatsApp",
-      sendLabel: "Iniciar chat en WhatsApp",
-      quickSuggestions: [
-        "Quiero solicitar una cotización",
-        "Consultar disponibilidad y horarios",
-        "Soporte técnico / proyecto web",
-      ],
+      fabPrompt: "¿Coordinamos una consulta?", openAria: "Abrir chat de WhatsApp", closeAria: "Cerrar chat de WhatsApp",
+      popoverAria: "Asistente de WhatsApp", closeWindowAria: "Cerrar ventana de WhatsApp",
+      agentName: "Daniel A. Cabral", statusText: "Consultas por WhatsApp",
+      welcomeMessage: "Hola. Contame brevemente en qué puedo ayudarte y me pondré en contacto para coordinar una consulta.",
+      defaultMessage: "Hola, quisiera realizar una consulta jurídica.", placeholder: "Escribí tu consulta...",
+      inputAria: "Mensaje para WhatsApp", sendLabel: "Continuar en WhatsApp",
+      quickSuggestions: ["Quisiera coordinar una consulta", "Necesito asesoramiento jurídico", "Quiero consultar por mi caso"],
     },
     footer: {
-      description:
-        "Arquitectura moderna en Next.js con componentes interactivos, micro-interacciones fluidas y enfoque en conversión.",
-      navHeading: "Navegación",
-      socialsHeading: "Redes Sociales",
-      socialsSubtitle:
-        "Conecta con nosotros y sigue nuestras últimas novedades.",
-      whatsappHandle: "Chat directo",
-      rightsReserved: "Todos los derechos reservados.",
-      backToTopLabel: "Volver arriba",
+      description: "Asesoramiento jurídico claro, trato directo y acompañamiento personalizado.",
+      navHeading: "Navegación", socialsHeading: "Contacto directo",
+      socialsSubtitle: "Escribí para coordinar una consulta.", whatsappHandle: "WhatsApp",
+      rightsReserved: "Todos los derechos reservados.", backToTopLabel: "Volver arriba",
     },
   },
   en: {
     navbar: {
-      ariaLabel: "Primary navigation",
-      mobileMenuAria: "Mobile menu",
-      openMenuAria: "Open menu",
-      closeMenuAria: "Close menu",
-      links: {
-        inicio: "Home",
-        modulos: "Modules",
-        ubicacion: "Location",
-        contacto: "Contact",
-      },
-      ctaLabel: "Get a quote",
-      languageToggleAria: "Switch language between Spanish and English",
+      ariaLabel: "Primary navigation", mobileMenuAria: "Mobile menu", openMenuAria: "Open menu", closeMenuAria: "Close menu",
+      links: { inicio: "Home", modulos: "Services", ubicacion: "Consultation", contacto: "Contact" },
+      ctaLabel: "Request a consultation", languageToggleAria: "Switch between Spanish and English",
     },
     hero: {
-      badge: "Next.js 16 • Motion • Bilingual ES/EN",
-      titleStart: "Web modules ",
-      titleAccent: "with pro animations",
-      titleEnd: " ready for production",
-      description:
-        "Modern Next.js architecture featuring interactive components, smooth micro-interactions, bilingual support, and conversion focus.",
-      primaryCta: "Explore modules",
-      secondaryCta: "Chat on WhatsApp",
+      badge: "Attorney | Legal counsel", titleStart: "Daniel A. Cabral", titleAccent: " | Attorney", titleEnd: "",
+      description: "Clear legal guidance and personal attention to support you through every decision.",
+      primaryCta: "Explore services", secondaryCta: "Ask on WhatsApp",
     },
     showcase: {
-      badge: "Modular Architecture",
-      title: "Every block crafted with precision",
-      subtitle:
-        "Independent, type-safe TypeScript components with full bilingual support managed from a single central configuration.",
-      viewModuleLabel: "View module",
+      badge: "Legal counsel", title: "Strategy and legal support",
+      subtitle: "A direct, personal approach to understand your situation and define the next steps.", viewModuleLabel: "Ask about this",
       cards: [
-        {
-          id: "navbar",
-          title: "Glassmorphic Navbar",
-          description:
-            "Scroll-reactive sticky bar, reading progress indicator, ES/EN switcher, animated layoutId pill, and smooth mobile drawer.",
-          badge: "Navigation",
-        },
-        {
-          id: "whatsapp",
-          title: "Pro WhatsApp Button",
-          description:
-            "Floating action button with ambient pulse, interactive mini chat with quick suggestions, and direct WhatsApp link.",
-          badge: "Conversion",
-        },
-        {
-          id: "maps",
-          title: "Google Maps Module",
-          description:
-            "Zero-API-key embedded map with light/dark theme toggle, loading skeleton, copy-address feedback, and directions CTA.",
-          badge: "Location",
-        },
-        {
-          id: "footer",
-          title: "Footer & Social Media",
-          description:
-            "Modular footer with staggered reveals, brand-glow social buttons, animated tooltips, and smooth scroll-to-top action.",
-          badge: "Community",
-        },
+        { id: "navbar", title: "Legal advice", description: "Review of your situation and clear guidance on available options.", badge: "Guidance" },
+        { id: "whatsapp", title: "Legal strategy", description: "Case assessment and planning next steps around your goals.", badge: "Strategy" },
+        { id: "maps", title: "Negotiation and agreements", description: "Support in discussions and pursuing agreed solutions.", badge: "Agreements" },
+        { id: "footer", title: "Representation", description: "Legal assistance and representation with direct communication throughout.", badge: "Defense" },
       ],
     },
     map: {
-      badge: "Our Location",
-      title: "Find us with ease",
-      subtitle:
-        "Visit us at our offices or schedule an in-person or virtual meeting with our team.",
-      contactHeading: "Contact information",
-      placeName: "GeekDigital Hub — Downtown",
-      address: "1250 Corrientes Ave, 8th Floor",
-      city: "C1043AAZ, Buenos Aires, Argentina",
-      hoursLabel: "Business hours",
-      hours: "Mon to Fri: 09:00 AM – 06:30 PM",
-      loadingText: "Loading interactive map...",
-      darkModeLabel: "Dark map",
-      lightModeLabel: "Light map",
-      copyLabel: "Copy",
-      copiedLabel: "Copied",
-      copyAriaLabel: "Copy address",
-      directionsLabel: "Get directions",
-      visitLabel: "Schedule visit",
-      visitPrefillMessage:
-        "Hi! I would like to schedule a visit to GeekDigital Hub — Downtown.",
-      iframeTitlePrefix: "Location map",
+      badge: "Contact", title: "Let's arrange a consultation",
+      subtitle: "Get in touch to discuss your situation and arrange an initial consultation.",
+      contactHeading: "Law office", placeName: "Daniel A. Cabral", address: "By appointment",
+      city: "Format to be arranged", hoursLabel: "Availability", hours: "By arrangement",
+      loadingText: "Loading map...", darkModeLabel: "Dark map", lightModeLabel: "Light map",
+      copyLabel: "Copy", copiedLabel: "Copied", copyAriaLabel: "Copy contact details",
+      directionsLabel: "View location", visitLabel: "Request a consultation",
+      visitPrefillMessage: "Hello, I would like to arrange a consultation with Daniel A. Cabral.",
+      iframeTitlePrefix: "Office location",
     },
     whatsapp: {
-      fabPrompt: "Chat on WhatsApp?",
-      openAria: "Open WhatsApp chat",
-      closeAria: "Close WhatsApp chat",
-      popoverAria: "WhatsApp quick assistant",
-      closeWindowAria: "Close WhatsApp window",
-      agentName: "GeekDigital Team",
-      statusText: "Online • Replies in minutes",
-      welcomeMessage:
-        "Hi there! How can we help you today? Send us a message and we will assist you on WhatsApp.",
-      defaultMessage:
-        "Hi, I am reaching out from the website and would like more information.",
-      placeholder: "Type your message...",
-      inputAria: "Message for WhatsApp",
-      sendLabel: "Start WhatsApp chat",
-      quickSuggestions: [
-        "I would like to request a quote",
-        "Check availability and hours",
-        "Technical support / web project",
-      ],
+      fabPrompt: "Arrange a consultation?", openAria: "Open WhatsApp chat", closeAria: "Close WhatsApp chat",
+      popoverAria: "WhatsApp assistant", closeWindowAria: "Close WhatsApp window", agentName: "Daniel A. Cabral",
+      statusText: "WhatsApp consultations", welcomeMessage: "Hello. Briefly tell me how I can help and I will get in touch to arrange a consultation.",
+      defaultMessage: "Hello, I would like to ask a legal question.", placeholder: "Write your message...",
+      inputAria: "Message for WhatsApp", sendLabel: "Continue on WhatsApp",
+      quickSuggestions: ["I would like to arrange a consultation", "I need legal advice", "I have a question about my case"],
     },
     footer: {
-      description:
-        "Modern Next.js architecture featuring interactive components, smooth micro-interactions, bilingual support, and conversion focus.",
-      navHeading: "Navigation",
-      socialsHeading: "Social Media",
-      socialsSubtitle: "Connect with us and follow our latest updates.",
-      whatsappHandle: "Direct chat",
-      rightsReserved: "All rights reserved.",
-      backToTopLabel: "Back to top",
+      description: "Clear legal guidance, direct communication and personal support.", navHeading: "Navigation",
+      socialsHeading: "Direct contact", socialsSubtitle: "Send a message to arrange a consultation.",
+      whatsappHandle: "WhatsApp", rightsReserved: "All rights reserved.", backToTopLabel: "Back to top",
     },
   },
 };

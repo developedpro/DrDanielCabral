@@ -1,11 +1,11 @@
 import { HomeShowcase } from "@/components/modules/HomeShowcase";
-import { GoogleMapModule } from "@/components/modules/GoogleMapModule";
+import { ContactModule } from "@/components/modules/ContactModule";
 
 export default function Home() {
   return (
     <>
       <HomeShowcase />
-      <GoogleMapModule />
+      <ContactModule />
     </>
   );
 }

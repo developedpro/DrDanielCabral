@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --background: #06080f;
-  --foreground: #f4f7fb;
-  --surface: rgba(15, 23, 42, 0.58);
-  --surface-strong: rgba(10, 15, 28, 0.85);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --accent-cyan: #22d3ee;
-  --accent-violet: #8b5cf6;
+  --background: #101827;
+  --foreground: #f8f6ef;
+  --surface: #1e2a3d;
+  --surface-strong: #131e30;
+  --border-subtle: rgba(205, 216, 233, 0.12);
+  --accent-gold: #d6ad27;
+  --accent-cyan: #d6ad27;
+  --accent-violet: #d6ad27;
   --accent-emerald: #10b981;
 }
 
@@ -25,57 +26,65 @@ html {
 
 body {
   background-color: var(--background);
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent),
-    radial-gradient(ellipse 60% 45% at 85% 25%, rgba(139, 92, 246, 0.1), transparent),
-    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(16, 185, 129, 0.07), transparent);
   color: var(--foreground);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   overflow-x: hidden;
+  isolation: isolate;
+  position: relative;
 }
 
-/* Subtle tech grid backdrop */
+body::before {
+  animation: justice-background-drift 36s ease-in-out infinite alternate;
+  background-image:
+    linear-gradient(180deg, rgba(16, 24, 39, 0.58), rgba(16, 24, 39, 0.42) 42%, rgba(16, 24, 39, 0.78)),
+    linear-gradient(90deg, rgba(16, 24, 39, 0.58), rgba(16, 24, 39, 0.18)),
+    url("/justice-background.jpg");
+  background-position: center, center, 68% 42%;
+  background-size: cover;
+  content: "";
+  inset: -4%;
+  pointer-events: none;
+  position: fixed;
+  transform: scale(1.02);
+  z-index: -1;
+}
+
+@keyframes justice-background-drift {
+  from { transform: scale(1.02) translate3d(0, 0, 0); }
+  to { transform: scale(1.08) translate3d(-0.5%, -0.5%, 0); }
+}
+
+@media (max-width: 640px) {
+  body::before { background-position: center, center, 72% center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body::before { animation: none; }
+}
+
 .bg-grid-pattern {
   background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    linear-gradient(to right, rgba(205, 216, 233, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(205, 216, 233, 0.025) 1px, transparent 1px);
 }
 
-/* Glassmorphism surfaces */
 .glass-panel {
-  background: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.06) 0%,
-    rgba(15, 23, 42, 0.55) 100%
-  );
+  background: linear-gradient(145deg, rgba(34, 46, 65, 0.96), rgba(27, 39, 57, 0.98));
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow:
-    0 20px 50px -15px rgba(0, 0, 0, 0.65),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(205, 216, 233, 0.12);
+  box-shadow: 0 20px 50px -22px rgba(0, 0, 0, 0.55);
 }
 
-/* Dark-tuned map frame */
 .map-dark-filter {
   filter: invert(90%) hue-rotate(180deg) brightness(95%) contrast(92%) saturate(85%);
 }
 
-/* Custom sleek scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #101827; }
+::-webkit-scrollbar-thumb { background: rgba(205, 216, 233, 0.24); border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(214, 173, 39, 0.58); }
 
-::-webkit-scrollbar-track {
-  background: #06080f;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.45);
-}
+/* Serif display type and gold details echo the reference while keeping the existing layout. */
+h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; }

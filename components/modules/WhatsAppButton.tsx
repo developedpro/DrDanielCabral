@@ -42,7 +42,7 @@ export function WhatsAppButton() {
             className="w-[calc(100vw-2.5rem)] max-w-sm overflow-hidden rounded-3xl border border-emerald-400/30 bg-slate-950/95 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.92)] backdrop-blur-xl"
           >
             {/* Header */}
-            <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-emerald-500/25 via-emerald-500/15 to-cyan-500/15 px-5 py-4">
+            <div className="flex items-center justify-between border-b border-white/10 bg-gradient-to-r from-emerald-500/25 via-emerald-500/15 to-emerald-500/10 px-5 py-4">
               <div className="flex items-center gap-3">
                 <div className="relative flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-500 text-slate-950 shadow-[0_0_20px_rgba(16,185,129,0.55)]">
                   <WhatsAppIcon className="h-5 w-5" />

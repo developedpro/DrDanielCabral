@@ -8,29 +8,18 @@ import { Footer } from "@/components/modules/Footer";
 import { WhatsAppButton } from "@/components/modules/WhatsAppButton";
 import { siteConfig } from "@/lib/site-config";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
+const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.brand.name}${siteConfig.brand.accentSuffix} — Módulos Web Pro`,
-  description:
-    "Arquitectura moderna en Next.js con componentes interactivos, animaciones pro y soporte bilingüe ES/EN.",
+  title: `${siteConfig.brand.name} | Abogado`,
+  description: "Asesoramiento y representación jurídica con atención personalizada.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="es"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="flex min-h-full flex-col selection:bg-cyan-400/30 selection:text-cyan-100">
+    <html lang="es" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+      <body className="flex min-h-full flex-col selection:bg-amber-400/30 selection:text-amber-100">
         <MotionProvider>
           <LanguageProvider>
             <Navbar />

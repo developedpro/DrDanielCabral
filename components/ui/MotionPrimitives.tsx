@@ -133,11 +133,11 @@ export function GlowCard({
     <motion.div
       whileHover={{ y: -5, scale: 1.01 }}
       transition={PRO_SPRING}
-      className={`glass-panel group relative overflow-hidden rounded-2xl transition-colors duration-300 hover:border-cyan-400/35 ${className}`}
+      className={`glass-panel group relative overflow-hidden rounded-2xl transition-colors duration-300 hover:border-amber-400/35 ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-br from-cyan-400/15 via-transparent to-violet-500/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+        className="pointer-events-none absolute -inset-px rounded-2xl bg-gradient-to-br from-amber-400/15 via-transparent to-amber-500/15 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
       />
       <div className="relative z-10">{children}</div>
     </motion.div>

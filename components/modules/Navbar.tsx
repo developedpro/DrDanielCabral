@@ -8,7 +8,7 @@ import {
   useScroll,
   useSpring,
 } from "motion/react";
-import { ArrowUpRight, Globe, Menu, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Globe, Menu, Scale, X } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import type { Locale } from "@/config/translations";
 import { useTranslation } from "@/components/LanguageProvider";
@@ -45,7 +45,7 @@ function LanguageSwitcher({
               <motion.span
                 layoutId={`lang-pill-${layoutGroup}`}
                 transition={PRO_SPRING}
-                className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-cyan-300 to-violet-300 shadow-sm"
+                className="absolute inset-0 -z-10 rounded-lg bg-gradient-to-r from-amber-300 to-yellow-500 shadow-sm"
               />
             )}
             {item}
@@ -129,7 +129,7 @@ export function Navbar() {
         <motion.div
           aria-hidden="true"
           style={{ scaleX }}
-          className="h-[2px] w-full origin-left bg-gradient-to-r from-cyan-400 via-violet-400 to-emerald-400"
+          className="h-[2px] w-full origin-left bg-gradient-to-r from-amber-400 via-amber-400 to-amber-300"
         />
 
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -153,15 +153,12 @@ export function Navbar() {
               <motion.span
                 whileHover={{ rotate: 12, scale: 1.08 }}
                 transition={PRO_SPRING}
-                className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-sky-500 to-violet-600 text-slate-950 shadow-[0_0_20px_-4px_rgba(34,211,238,0.65)]"
+                className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-600 text-slate-950 shadow-[0_0_20px_-4px_rgba(214,173,39,0.45)]"
               >
-                <Sparkles className="h-4 w-4 stroke-[2.4]" />
+                <Scale className="h-4 w-4 stroke-[2.2]" />
               </motion.span>
-              <span className="text-base font-semibold tracking-tight text-white sm:text-lg">
+              <span className="font-serif text-base font-semibold tracking-tight text-white sm:text-lg">
                 {siteConfig.brand.name}
-                <span className="bg-gradient-to-r from-cyan-300 to-violet-400 bg-clip-text text-transparent">
-                  {siteConfig.brand.accentSuffix}
-                </span>
               </span>
             </a>
 
@@ -187,7 +184,7 @@ export function Navbar() {
                         <motion.span
                           layoutId="navbar-active-pill"
                           transition={PRO_SPRING}
-                          className="absolute inset-0 -z-10 rounded-full border border-white/15 bg-gradient-to-r from-cyan-500/20 to-violet-500/20 shadow-[0_0_20px_-6px_rgba(34,211,238,0.5)]"
+                          className="absolute inset-0 -z-10 rounded-full border border-amber-400/25 bg-gradient-to-r from-amber-500/20 to-amber-500/20 shadow-[0_0_20px_-6px_rgba(214,173,39,0.35)]"
                         />
                       )}
                       {t.navbar.links[link.id]}
@@ -208,7 +205,7 @@ export function Navbar() {
                 whileHover={{ scale: 1.04 }}
                 whileTap={{ scale: 0.96 }}
                 transition={PRO_SPRING}
-                className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-violet-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_24px_-6px_rgba(34,211,238,0.6)] transition-shadow hover:shadow-[0_0_32px_-4px_rgba(139,92,246,0.7)] sm:inline-flex"
+                className="hidden items-center gap-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-amber-500 px-4 py-2 text-sm font-semibold text-slate-950 shadow-[0_0_24px_-6px_rgba(214,173,39,0.35)] transition-shadow hover:shadow-[0_0_32px_-4px_rgba(214,173,39,0.5)] sm:inline-flex"
               >
                 {t.navbar.ctaLabel}
                 <ArrowUpRight className="h-4 w-4" />
@@ -303,12 +300,12 @@ export function Navbar() {
                         }}
                         className={`flex items-center justify-between rounded-2xl border px-5 py-4 text-lg font-medium transition-colors ${
                           isActive
-                            ? "border-cyan-400/40 bg-cyan-500/10 text-white"
+                            ? "border-amber-400/40 bg-amber-500/10 text-white"
                             : "border-white/8 bg-white/[0.03] text-slate-300 hover:border-white/20 hover:text-white"
                         }`}
                       >
                         <span>{t.navbar.links[link.id]}</span>
-                        <ArrowUpRight className="h-4 w-4 text-cyan-300" />
+                        <ArrowUpRight className="h-4 w-4 text-amber-300" />
                       </motion.a>
                     );
                   })}
@@ -324,14 +321,12 @@ export function Navbar() {
                 <a
                   href={siteConfig.cta.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-4 text-base font-semibold text-slate-950 shadow-lg"
+                  className="flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-4 text-base font-semibold text-slate-950 shadow-lg"
                 >
                   {t.navbar.ctaLabel}
                   <ArrowUpRight className="h-5 w-5" />
                 </a>
-                <p className="text-center text-xs text-slate-400">
-                  {siteConfig.brand.email} • {siteConfig.whatsapp.displayPhone}
-                </p>
+                <p className="text-center text-xs text-slate-400">{siteConfig.whatsapp.displayPhone}</p>
               </motion.div>
             </motion.div>
           </motion.div>

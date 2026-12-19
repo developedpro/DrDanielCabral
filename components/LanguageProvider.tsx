@@ -21,7 +21,7 @@ interface LanguageContextValue {
   t: TranslationDictionary;
 }
 
-const STORAGE_KEY = "GeekDigital-locale";
+const STORAGE_KEY = "DanielACabral-locale";
 
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
